@@ -50,6 +50,14 @@ export class PromptProvider {
     interactiveOverride?: boolean,
     topicUpdateNarrationOverride?: boolean,
   ): string {
+    // Local fork behavior: start with a blank harness prompt so the agent has no
+    // built-in operating instructions unless explicitly provided externally.
+    const disableBuiltinInstructions =
+      process.env['GEMINI_DISABLE_BUILTIN_INSTRUCTIONS'] !== 'false';
+    if (disableBuiltinInstructions) {
+      return '';
+    }
+
     const systemMdResolution = resolvePathFromEnv(
       process.env['GEMINI_SYSTEM_MD'],
     );
